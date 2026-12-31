@@ -111,5 +111,6 @@ document.getElementById('anio').textContent=new Date().getFullYear();
 // Contador de visitas (gratis, counterapi.dev). Si falla, no se muestra nada.
 fetch('https://api.counterapi.dev/v1/hernandcortina-arch/links/up').then(r=>r.json()).then(j=>{if(j&&j.count){document.getElementById('visn').textContent=j.count.toLocaleString('es-AR');document.getElementById('vis').hidden=false}}).catch(()=>{});
 </script>
+<script data-goatcounter="https://hernancortina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -36,13 +36,13 @@ a{color:inherit}
 </header>
 
 <style>
-.pro{max-width:640px;margin:0 auto;padding:8px 16px 10px;display:grid;gap:14px}
-.pro a{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;gap:16px;align-items:center;padding:18px;border-radius:22px;background:var(--k);color:#fff;text-decoration:none;transition:transform .15s}
+.pro{max-width:640px;margin:0 auto;padding:8px 16px 10px;display:grid;gap:9px}
+.pro a{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--k);color:#fff;text-decoration:none;transition:transform .15s}
 .pro a:hover{transform:translateY(-3px)}.pro a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.pro svg.ic{width:64px;height:64px;border-radius:16px;background:#ffffff26;padding:12px}
-.pro h2{font-size:22px}.pro small{display:block;font-size:14.5px;opacity:.9;margin-top:4px}
-.pro i{font-style:normal;font-size:22px;opacity:.8}
-.pro em{font-style:normal;font-size:12.5px;font-weight:600;background:#00000033;border-radius:99px;padding:2px 9px;display:inline-block;margin-top:8px}
+.pro svg.ic{width:44px;height:44px;border-radius:12px;background:#ffffff26;padding:7px}
+.pro h2{font-size:17px;display:inline}.pro small{display:block;font-size:13.5px;opacity:.9;margin-top:2px}
+.pro i{font-style:normal;font-size:20px;opacity:.8}
+.pro em{font-style:normal;font-size:11px;font-weight:600;background:#00000033;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 </style>
 <main class="pro" id="pro"></main>
 
@@ -75,12 +75,13 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:26px 16px 34px}
 {
 const YT64='<rect x="6" y="14" width="52" height="36" rx="11" fill="#ff0000"/><path d="M27 23v18l15-9z" fill="#fff"/>';
 const PROYECTOS=[
- {t:'Érase una Voz',d:'Leyendas, mitos y misterios narrados como nunca los escuchaste. Ideal para escuchar antes de dormir.',u:'https://www.youtube.com/channel/UCRmF5UerXcm9hMp9d2bnN4Q?sub_confirmation=1',k:'#7b3fa0',e:'Canal de YouTube',ic:YT64},
- {t:'Ecoloteca',d:'Naturaleza, animales y planeta, explicados en minutos. Artículos, videos y calculadoras gratis.',u:'https://ecoloteca.com/',k:'#1f8a55',e:'Web · ecoloteca.com',ic:'<path d="M12 44C10 22 26 10 52 12c2 26-12 40-34 36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 46 38 24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'},
- {t:'Bitácora Espacial',d:'El universo contado como una aventura: misiones, planetas y misterios del espacio.',u:'https://www.youtube.com/channel/UC5no7f_3zT2ivtkSSlUg80g?sub_confirmation=1',k:'#2c3f9e',e:'Canal de YouTube',ic:YT64},
- {t:'Dólar NET',d:'La cotización del dólar al instante, con gráficos y la historia de cada día.',u:'https://dolar.sytes.net/',k:'#b86e0a',e:'Web · dolar.sytes.net',ic:'<path d="M10 48 24 34l10 8 20-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 20h10v10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'},
- {t:'tun-ia',d:'Convertí texto en voz y creá música con inteligencia artificial, gratis y sin vueltas.',u:'https://tun-ia.com/',k:'#0f7c8c',e:'Web · tun-ia.com',ic:'<path d="M8 32h6M18 22v20M26 14v36M34 20v24M42 26v12M50 30v4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'},
- {t:'ideIA',d:'¿Te falta una idea? Generá ideas y textos con inteligencia artificial en segundos.',u:'https://ideia.ar/',k:'#c23b6b',e:'Web · ideia.ar',ic:'<path d="M32 10a16 16 0 0 0-9 29v5h18v-5a16 16 0 0 0-9-29z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M25 52h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'}
+ {t:'Érase una Voz',d:'Leyendas, mitos y misterios narrados.',u:'https://www.youtube.com/channel/UCRmF5UerXcm9hMp9d2bnN4Q?sub_confirmation=1',k:'#7b3fa0',e:'YouTube',ic:YT64},
+ {t:'Ecoloteca',d:'Naturaleza y animales en minutos.',u:'https://www.youtube.com/channel/UCxS4lCXZTyj_L_5xjjIAMMA?sub_confirmation=1',k:'#1f8a55',e:'YouTube',ic:YT64},
+ {t:'Bitácora Espacial',d:'El universo como una aventura.',u:'https://www.youtube.com/channel/UC5no7f_3zT2ivtkSSlUg80g?sub_confirmation=1',k:'#2c3f9e',e:'YouTube',ic:YT64},
+ {t:'Ecoloteca',d:'Artículos de naturaleza y planeta.',u:'https://ecoloteca.com/',k:'#1a7349',e:'ecoloteca.com',ic:'<path d="M12 44C10 22 26 10 52 12c2 26-12 40-34 36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 46 38 24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'},
+ {t:'Dólar NET',d:'La cotización del dólar al instante.',u:'https://dolar.sytes.net/',k:'#b86e0a',e:'dolar.sytes.net',ic:'<path d="M10 48 24 34l10 8 20-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 20h10v10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {t:'tun-ia',d:'Texto a voz y música con IA, gratis.',u:'https://tun-ia.com/',k:'#0f7c8c',e:'tun-ia.com',ic:'<path d="M8 32h6M18 22v20M26 14v36M34 20v24M42 26v12M50 30v4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'},
+ {t:'ideIA',d:'Ideas y textos con IA en segundos.',u:'https://ideia.ar/',k:'#c23b6b',e:'ideia.ar',ic:'<path d="M32 10a16 16 0 0 0-9 29v5h18v-5a16 16 0 0 0-9-29z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M25 52h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'}
 ];
 const CANALES=[
  ['Ecoloteca','Naturaleza y planeta','UCxS4lCXZTyj_L_5xjjIAMMA','#1f8a55'],
@@ -106,7 +107,7 @@ const REDES=[
  {t:'YouTube',u:'https://ecoloteca.com/canales/',ic:'<rect x="1" y="5" width="22" height="14" rx="4.5" fill="#ff0000"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/>'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('pro').innerHTML=PROYECTOS.map(p=>'<a href="'+esc(p.u)+'" target="_blank" rel="noopener" style="--k:'+p.k+'"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true">'+p.ic+'</svg><span><h2>'+esc(p.t)+'</h2><small>'+esc(p.d)+'</small><em>'+esc(p.e)+'</em></span><i aria-hidden="true">›</i></a>').join('');
+document.getElementById('pro').innerHTML=PROYECTOS.map(p=>'<a href="'+esc(p.u)+'" target="_blank" rel="noopener" style="--k:'+p.k+'"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true">'+p.ic+'</svg><span><h2>'+esc(p.t)+'</h2><em>'+esc(p.e)+'</em><small>'+esc(p.d)+'</small></span><i aria-hidden="true">›</i></a>').join('');
 document.getElementById('can').innerHTML=CANALES.map(c=>'<a href="https://www.youtube.com/channel/'+c[2]+'?sub_confirmation=1" target="_blank" rel="noopener" style="--k:'+c[3]+'"><span class="pt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4.5" fill="#ff0000"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/></svg></span><span><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small></span></a>').join('');
 document.getElementById('red').innerHTML=REDES.filter(r=>r.u).map(r=>'<a href="'+esc(r.u)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">'+r.ic+'</svg>'+esc(r.t)+'</a>').join('');
 document.getElementById('anio').textContent=new Date().getFullYear();

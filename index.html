@@ -3,119 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hernán Cortina · Proyectos</title>
-<meta name="claude:search" content="Página de enlaces personal para la biografía de Instagram, al estilo de un link in bio. Muestra tres proyectos y una grilla de canales de YouTube (una web de naturaleza, un canal de YouTube sobre el espacio y una web de cotización del dólar) como tarjetas grandes de colores, y abajo botones a las redes sociales. Fondo nocturno con un planeta ilustrado.">
-<meta name="description" content="Todos los proyectos de Hernán Cortina: Érase una Voz, Ecoloteca, Bitácora Espacial, Dólar NET, tun-ia e ideIA, y sus redes.">
+<title>Hernán Cortina · Mis webs y canales</title>
+<meta name="description" content="Conocé los proyectos de Hernán Cortina: canales de YouTube como Érase una Voz, Ecoloteca y Bitácora Espacial, y las webs Ecoloteca, Dólar NET, tun-ia e ideIA.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hernán Cortina · Mis webs y canales">
+<meta property="og:description" content="Canales de YouTube, webs e Instagram en un solo lugar.">
+<meta property="og:url" content="https://hernandcortina-arch.github.io/">
+<meta property="og:image" content="https://github.com/hernandcortina-arch.png?size=400">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#101114">
+<link rel="icon" href="https://github.com/hernandcortina-arch.png?size=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1d2a;--ink:#f3f7f5;--sub:#b9c9cf;--acc:#ff7a59}
+:root{color-scheme:dark;--bg:#101114;--card:#17191d;--line:#2a2d33;--ink:#eceef1;--sub:#9aa1ab;--acc:#d9dde3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
-a{color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{max-width:620px;margin:0 auto;padding:0 16px}
+/* encabezado */
+.top{padding:44px 0 26px;text-align:center;border-bottom:1px solid var(--line)}
+.ava{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;position:relative;overflow:hidden;background:#2a2d33;display:grid;place-items:center;font-weight:700;font-size:30px;color:var(--sub)}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.01em}
+.top p{margin:4px 0 16px;color:var(--sub)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;transition:border-color .15s,background .15s}
+.chip:hover{border-color:#4a4f57;background:#1b1e22}
+.chip svg{width:16px;height:16px}
+/* secciones */
+section{padding:26px 0 4px}
+h2{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:0 0 12px}
+.lista{display:grid;gap:8px}
+.it{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.it .ico{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;background:#24272c;display:grid;place-items:center;font-weight:700;color:var(--sub)}
+.it .ico img{width:100%;height:100%;object-fit:cover}
+.it .ico.sq{border-radius:11px}
+.it .ico svg{width:22px;height:22px}
+.it .tx{flex:1;display:block}
+.it b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.it small{display:block;color:var(--sub);font-size:13px;line-height:1.3}
+.it .tx:hover b{text-decoration:underline;text-underline-offset:3px}
+.acc{display:flex;gap:4px;flex:none}
+.acc a,.acc button{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--sub);transition:background .15s,color .15s}
+.acc a:hover,.acc button:hover{background:#24272c;color:var(--ink)}
+.acc svg{width:19px;height:19px}
+.acc .yt svg{color:#ff3b30}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.redes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.redes a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;font-size:14px}
+.redes a:hover{border-color:#4a4f57}
+.redes svg{width:18px;height:18px}
+footer{text-align:center;color:var(--sub);font-size:12.5px;padding:30px 16px 36px}
+#vis{margin-bottom:8px}#vis[hidden]{display:none}
+#aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:#eceef1;color:#101114;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s;pointer-events:none}
+#aviso.si{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-.top{position:relative;min-height:min(46vh,420px);display:grid;place-items:end center;padding:150px 18px 26px;background:radial-gradient(120% 90% at 50% 0%,#1f4b5e 0%,#0b1d2a 70%);overflow:hidden;text-align:center}
-.top svg.cielo{position:absolute;inset:0;width:100%;height:100%}
-.yo{position:relative;max-width:560px}
-.ava{width:92px;height:92px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(135deg,#2fbf71,#1c7fb8);font:800 34px Outfit,sans-serif;color:#fff;box-shadow:0 0 0 4px #0b1d2a,0 0 0 6px #ff7a5966}
-.ava{position:relative;overflow:hidden}.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
-.yo h1{font-size:clamp(32px,7vw,46px)}
-.yo p{color:var(--sub);margin:10px auto 0;max-width:30em}
-</style>
-<header class="top">
-<svg class="cielo" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<g fill="#fff" opacity=".7"><circle cx="30" cy="40" r="1.2"/><circle cx="90" cy="20" r=".8"/><circle cx="150" cy="60" r="1"/><circle cx="260" cy="30" r="1.3"/><circle cx="330" cy="70" r=".9"/><circle cx="370" cy="25" r="1.1"/><circle cx="60" cy="110" r=".7"/><circle cx="210" cy="95" r=".8"/><circle cx="355" cy="140" r="1"/><circle cx="20" cy="190" r=".9"/></g>
-<g transform="translate(200 52) scale(.8)"><circle r="34" fill="#1c7fb8"/><path d="M-26-14c10-6 18 2 26-4s14-6 22 2c4 10-6 14-14 12s-14 8-22 4-16-4-12-14z" fill="#2fbf71"/><path d="M-18 14c8-2 12 6 22 4s12-4 18 0c-6 10-16 14-26 12-6-2-14-8-14-16z" fill="#2fbf71"/><ellipse rx="58" ry="12" fill="none" stroke="#ff7a59" stroke-width="2.5" transform="rotate(-18)"/></g>
-<path d="M0 300V250c60-20 110 10 170-8s120-30 230 0v58z" fill="#0b1d2a"/>
-</svg>
-<div class="yo"><div class="ava"><img src="https://github.com/hernandcortina-arch.png?size=200" alt="Foto de Hernán Cortina" width="92" height="92" onerror="this.remove()"><span aria-hidden="true">HC</span></div><h1>Hernán Cortina</h1><p>Conocé mis proyectos</p></div>
-</header>
+<header class="top"><div class="w">
+ <div class="ava"><img src="https://github.com/hernandcortina-arch.png?size=200" alt="Foto de Hernán Cortina" width="96" height="96" onerror="this.remove()"><span aria-hidden="true">HC</span></div>
+ <h1>Hernán Cortina</h1>
+ <p>Conocé mis proyectos</p>
+ <button class="chip" type="button" data-share="https://hernandcortina-arch.github.io/" data-t="Hernán Cortina · Mis webs y canales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Compartir esta página</button>
+</div></header>
 
-<style>
-.pro{max-width:640px;margin:0 auto;padding:8px 16px 10px;display:grid;gap:9px}
-.pro a{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--k);color:#fff;text-decoration:none;transition:transform .15s}
-.pro a:hover{transform:translateY(-3px)}.pro a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.pro svg.ic{width:44px;height:44px;border-radius:12px;background:#ffffff26;padding:7px}
-.pro h2{font-size:17px;display:inline}.pro small{display:block;font-size:13.5px;opacity:.9;margin-top:2px}
-.pro i{font-style:normal;font-size:20px;opacity:.8}
-.pro em{font-style:normal;font-size:11px;font-weight:600;background:#00000033;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
-</style>
-<main class="pro" id="pro"></main>
-
-<style>
-.red{max-width:640px;margin:0 auto;padding:22px 16px 10px;text-align:center}
-.red h2{font-size:20px;margin-bottom:14px;color:var(--sub);font-weight:700}
-.red nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.red a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 14px;border-radius:14px;border:1.5px solid #ffffff2e;background:#ffffff0d;text-decoration:none;font-weight:600}
-.red a:hover{border-color:var(--acc);background:#ff7a5922}.red a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.red svg{width:20px;height:20px;flex:none}
-#vis{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#ffffff14;color:var(--ink);font-size:14px}#vis[hidden]{display:none}
-footer{text-align:center;color:var(--sub);font-size:13px;padding:26px 16px 34px}
-</style>
-<style>
-.can{max-width:640px;margin:0 auto;padding:22px 16px 0}
-.can h2{font-size:24px;margin-bottom:4px}.can p{color:var(--sub);margin:0 0 14px;font-size:15px}
-.can nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
-.can a{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:16px;background:#ffffff0f;border:1.5px solid #ffffff1f;text-decoration:none}
-.can a:hover{border-color:var(--k);background:color-mix(in srgb,var(--k) 22%,transparent)}.can a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.can b{display:block;font-weight:600;font-size:15px;line-height:1.2}.can small{display:block;color:var(--sub);font-size:13px}
-.can span.pt{width:36px;height:36px;flex:none;display:grid;place-items:center}
-.can span.pt svg{width:32px;height:32px}
-.can h2 svg{width:34px;height:24px;vertical-align:-3px;margin-right:8px}
-</style>
-<section class="can"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0000"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>Mis canales de YouTube</h2><p>Tocá uno y suscribite: son gratis y suben videos nuevos todas las semanas.</p><nav id="can"></nav></section>
-<section class="red"><h2>Seguime</h2><nav id="red"></nav></section>
-<footer><div id="vis" hidden>👀 <b id="visn"></b> visitas</div>Hecho a mano, sin publicidad · <span id="anio"></span></footer>
+<main class="w">
+ <section><h2>Mis canales</h2><div class="lista" id="can"></div></section>
+ <section><h2>Mis webs</h2><div class="lista" id="web"></div></section>
+ <section><h2>Seguime</h2><nav class="redes" id="red"></nav></section>
+</main>
+<footer><div id="vis" hidden><b id="visn"></b> visitas</div>Hernán Cortina · <span id="anio"></span></footer>
+<div id="aviso" role="status" aria-live="polite"></div>
 
 <script>
 {
-const YT64='<rect x="6" y="14" width="52" height="36" rx="11" fill="#ff0000"/><path d="M27 23v18l15-9z" fill="#fff"/>';
-const PROYECTOS=[
- {t:'Érase una Voz',d:'Leyendas, mitos y misterios narrados.',u:'https://www.youtube.com/channel/UCRmF5UerXcm9hMp9d2bnN4Q?sub_confirmation=1',k:'#7b3fa0',e:'YouTube',ic:YT64},
- {t:'Ecoloteca',d:'Naturaleza y animales en minutos.',u:'https://www.youtube.com/channel/UCxS4lCXZTyj_L_5xjjIAMMA?sub_confirmation=1',k:'#1f8a55',e:'YouTube',ic:YT64},
- {t:'Bitácora Espacial',d:'El universo como una aventura.',u:'https://www.youtube.com/channel/UC5no7f_3zT2ivtkSSlUg80g?sub_confirmation=1',k:'#2c3f9e',e:'YouTube',ic:YT64},
- {t:'Ecoloteca',d:'Artículos de naturaleza y planeta.',u:'https://ecoloteca.com/',k:'#1a7349',e:'ecoloteca.com',ic:'<path d="M12 44C10 22 26 10 52 12c2 26-12 40-34 36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 46 38 24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'},
- {t:'Dólar NET',d:'La cotización del dólar al instante.',u:'https://dolar.sytes.net/',k:'#b86e0a',e:'dolar.sytes.net',ic:'<path d="M10 48 24 34l10 8 20-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 20h10v10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'},
- {t:'tun-ia',d:'Texto a voz y música con IA, gratis.',u:'https://tun-ia.com/',k:'#0f7c8c',e:'tun-ia.com',ic:'<path d="M8 32h6M18 22v20M26 14v36M34 20v24M42 26v12M50 30v4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'},
- {t:'ideIA',d:'Ideas y textos con IA en segundos.',u:'https://ideia.ar/',k:'#c23b6b',e:'ideia.ar',ic:'<path d="M32 10a16 16 0 0 0-9 29v5h18v-5a16 16 0 0 0-9-29z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M25 52h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'}
-];
+const I={
+ yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="currentColor"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/></svg>',
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>',
+ go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+ fb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M13 21v-8h3M13 13v-2.5c0-1.5.8-2.5 2.3-2.5H16.5M10 13h3"/></svg>',
+ li:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4c0-2.5 4-2.5 4 0v4M12 10v7"/></svg>'
+};
+// [nombre, descripción, id de YouTube, usuario de Instagram ('' si no tiene)]
 const CANALES=[
- ['Ecoloteca','Naturaleza y planeta','UCxS4lCXZTyj_L_5xjjIAMMA','#1f8a55'],
- ['Érase una Voz','Leyendas y misterios narrados','UCRmF5UerXcm9hMp9d2bnN4Q','#7b3fa0'],
- ['Bitácora Espacial','El universo y sus misiones','UC5no7f_3zT2ivtkSSlUg80g','#2c3f9e'],
- ['Lugares Prohibidos','Sitios a los que no podés ir','UCCWT0eWqHWIbvnr2oxpm5KA','#a83232'],
- ['Megaestructuras','Las obras más grandes del mundo','UCmgmC7gDtESYhfgo2dDgsig','#5b6770'],
- ['Pasó en Argentina','Historias reales del país','UCIBuLvwtIGkgOeBEVlhBEkw','#3a86c8'],
- ['Datos que no Sabías','Curiosidades en un minuto','UC6cxjnDOz9ebMqsYxRCCnOw','#d17a00'],
- ['Casos sin cerrar','Misterios sin resolver','UCV32QXaDAbLC_TVu4SX3OCg','#454a8c'],
- ['Del Garaje al Imperio','Cómo nacieron las grandes empresas','UCc3KM-AXPNaLzyVCZC8QWtw','#b8860b'],
- ['Plata Quemada','Historias de dinero y finanzas','UCX3CqvAVV0j4jSk-ObnuqFQ','#c2410c'],
- ['Mascotas que Hicieron Historia','Animales que cambiaron el mundo','UCH2voF2ftVgrf2pyLc9bSFA','#b5487a'],
- ['Pinceladas','Grandes obras de arte','UCyiUsDPAjS9UUyuMds9hJMw','#8a4fbf'],
- ['Horas de Calma','Música para relajarte y estudiar','UC-CnuxE6PbWIrti7qVZD59Q','#2a8f8f']
+ ['Érase una Voz','Leyendas, mitos y misterios narrados','UCRmF5UerXcm9hMp9d2bnN4Q',''],
+ ['Ecoloteca','Naturaleza y planeta','UCxS4lCXZTyj_L_5xjjIAMMA',''],
+ ['Bitácora Espacial','El universo y sus misiones','UC5no7f_3zT2ivtkSSlUg80g','bitacoraespacial_arg'],
+ ['Lugares Prohibidos','Sitios a los que no podés ir','UCCWT0eWqHWIbvnr2oxpm5KA','lugaresprohibidos_arg'],
+ ['Megaestructuras','Las obras más grandes del mundo','UCmgmC7gDtESYhfgo2dDgsig',''],
+ ['Pasó en Argentina','Historias reales del país','UCIBuLvwtIGkgOeBEVlhBEkw',''],
+ ['Datos que no Sabías','Curiosidades en un minuto','UC6cxjnDOz9ebMqsYxRCCnOw',''],
+ ['Casos sin cerrar','Misterios sin resolver','UCV32QXaDAbLC_TVu4SX3OCg',''],
+ ['Del Garaje al Imperio','Cómo nacieron las grandes empresas','UCc3KM-AXPNaLzyVCZC8QWtw',''],
+ ['Plata Quemada','Historias de dinero y finanzas','UCX3CqvAVV0j4jSk-ObnuqFQ',''],
+ ['Mascotas que Hicieron Historia','Animales que cambiaron el mundo','UCH2voF2ftVgrf2pyLc9bSFA','mascotasquehicieronhistoria'],
+ ['Pinceladas','Grandes obras de arte','UCyiUsDPAjS9UUyuMds9hJMw',''],
+ ['Horas de Calma','Música para relajarte y estudiar','UC-CnuxE6PbWIrti7qVZD59Q','']
 ];
-// Redes: completar con tus enlaces (si un enlace queda vacío, el botón no se muestra)
+const WEBS=[
+ ['Ecoloteca','Artículos de naturaleza y planeta','https://ecoloteca.com/','<path d="M5 19c-1-9 5-14 15-14 0 10-5 15-13 14M5 19l8-8"/>'],
+ ['Dólar NET','La cotización del dólar al instante','https://dolar.sytes.net/','<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>'],
+ ['tun-ia','Texto a voz y música con IA, gratis','https://tun-ia.com/','<path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4"/>'],
+ ['ideIA','Ideas y textos con IA en segundos','https://ideia.ar/','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>']
+];
 const REDES=[
- {t:'Instagram',u:'https://www.instagram.com/hernan.cortina',ic:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'},
- {t:'Instagram de Ecoloteca',u:'',ic:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'},
- {t:'Facebook',u:'https://www.facebook.com/hernan.cortina',ic:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 20v-7h3M13 13V10c0-1.5.8-2 2-2h1.5M10 13h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
- {t:'LinkedIn',u:'https://www.linkedin.com/in/hern%C3%A1n-cortina',ic:'<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10v7M8 7v.01M12 17v-4c0-2 4-2 4 0v4M12 10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
- {t:'YouTube',u:'https://ecoloteca.com/canales/',ic:'<rect x="1" y="5" width="22" height="14" rx="4.5" fill="#ff0000"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/>'}
+ ['Instagram','https://www.instagram.com/hernan.cortina',I.ig],
+ ['Facebook','https://www.facebook.com/hernan.cortina',I.fb],
+ ['LinkedIn','https://www.linkedin.com/in/hern%C3%A1n-cortina',I.li]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('pro').innerHTML=PROYECTOS.map(p=>'<a href="'+esc(p.u)+'" target="_blank" rel="noopener" style="--k:'+p.k+'"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true">'+p.ic+'</svg><span><h2>'+esc(p.t)+'</h2><em>'+esc(p.e)+'</em><small>'+esc(p.d)+'</small></span><i aria-hidden="true">›</i></a>').join('');
-document.getElementById('can').innerHTML=CANALES.map(c=>'<a href="https://www.youtube.com/channel/'+c[2]+'?sub_confirmation=1" target="_blank" rel="noopener" style="--k:'+c[3]+'"><span class="pt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4.5" fill="#ff0000"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/></svg></span><span><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small></span></a>').join('');
-document.getElementById('red').innerHTML=REDES.filter(r=>r.u).map(r=>'<a href="'+esc(r.u)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">'+r.ic+'</svg>'+esc(r.t)+'</a>').join('');
+const ini=n=>esc(n.replace(/^[^A-Za-zÁÉÍÓÚÑ]+/,'').charAt(0));
+const yt=id=>'https://www.youtube.com/channel/'+id+'?sub_confirmation=1';
+document.getElementById('can').innerHTML=CANALES.map(([n,d,id,ig])=>{
+ const u=yt(id);
+ return '<div class="it"><a class="ico" href="'+u+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="avatares/'+id+'.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode(\''+ini(n)+'\'))"></a>'+
+  '<a class="tx" href="'+u+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b><small>'+esc(d)+'</small></a>'+
+  '<div class="acc"><a class="yt" href="'+u+'" target="_blank" rel="noopener" aria-label="'+esc(n)+' en YouTube" title="YouTube">'+I.yt+'</a>'+
+  (ig?'<a href="https://www.instagram.com/'+esc(ig)+'/" target="_blank" rel="noopener" aria-label="'+esc(n)+' en Instagram" title="Instagram">'+I.ig+'</a>':'')+
+  '<button type="button" data-share="'+u.split('?')[0]+'" data-t="'+esc(n)+'" aria-label="Compartir '+esc(n)+'" title="Compartir">'+I.sh+'</button></div></div>';
+}).join('');
+document.getElementById('web').innerHTML=WEBS.map(([n,d,u,ic])=>'<div class="it"><span class="ico sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg></span>'+
+ '<a class="tx" href="'+u+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b><small>'+esc(d)+'</small></a>'+
+ '<div class="acc"><a href="'+u+'" target="_blank" rel="noopener" aria-label="Abrir '+esc(n)+'" title="Abrir">'+I.go+'</a><button type="button" data-share="'+u+'" data-t="'+esc(n)+'" aria-label="Compartir '+esc(n)+'" title="Compartir">'+I.sh+'</button></div></div>').join('');
+document.getElementById('red').innerHTML=REDES.map(([n,u,ic])=>'<a href="'+u+'" target="_blank" rel="noopener">'+ic+esc(n)+'</a>').join('');
 document.getElementById('anio').textContent=new Date().getFullYear();
+const av=document.getElementById('aviso');let tt;
+const aviso=m=>{av.textContent=m;av.classList.add('si');clearTimeout(tt);tt=setTimeout(()=>av.classList.remove('si'),2200)};
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-share]');if(!b)return;
+ const url=b.dataset.share,title=b.dataset.t;
+ if(navigator.share){try{await navigator.share({title,text:title,url});}catch(_){}}
+ else{try{await navigator.clipboard.writeText(url);aviso('Enlace copiado');}catch(_){prompt('Copiá el enlace:',url);}}
+});
 }
 </script>
 <script>
-// Contador de visitas (gratis, counterapi.dev). Si falla, no se muestra nada.
 fetch('https://api.counterapi.dev/v1/hernandcortina-arch/links/up').then(r=>r.json()).then(j=>{if(j&&j.count){document.getElementById('visn').textContent=j.count.toLocaleString('es-AR');document.getElementById('vis').hidden=false}}).catch(()=>{});
 </script>
 <script data-goatcounter="https://hernancortina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

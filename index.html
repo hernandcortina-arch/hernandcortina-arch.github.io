@@ -45,12 +45,12 @@ h2{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercas
 .it b{display:block;font-weight:600;font-size:15px;line-height:1.25}
 .it small{display:block;color:var(--sub);font-size:13px;line-height:1.3}
 .it .tx:hover b{text-decoration:underline;text-underline-offset:3px}
-.acc{display:flex;gap:4px;flex:none}
+.acc{display:flex;gap:2px;flex:none}
+@media (max-width:420px){.acc a,.acc button{width:33px!important}.it{gap:10px}}
 .acc a,.acc button{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--sub);transition:background .15s,color .15s}
 .acc a:hover,.acc button:hover{background:#24272c;color:var(--ink)}
 .acc svg{width:19px;height:19px}
 .acc .yt svg{color:#ff3b30}
-.acc .sp svg{color:#1ed760}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .redes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
 .redes a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;font-size:14px}
@@ -73,7 +73,6 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:30px 16px 36p
 
 <main class="w">
  <section><h2>Mis canales</h2><div class="lista" id="can"></div></section>
- <section><h2>Mis podcasts</h2><div class="lista" id="pod"></div></section>
  <section><h2>Mis webs</h2><div class="lista" id="web"></div></section>
  <section><h2>Seguime</h2><nav class="redes" id="red"></nav></section>
 </main>
@@ -84,6 +83,7 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:30px 16px 36p
 {
 const I={
  yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="currentColor"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/></svg>',
+ sp:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#1ed760"/><path d="M6.8 9.3c3.6-1.1 7.6-.8 10.6.9M7.4 12.3c3-.9 6.2-.6 8.7.8M8 15.1c2.4-.6 4.8-.4 6.8.7" fill="none" stroke="#101114" stroke-width="1.6" stroke-linecap="round"/></svg>',
  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
  sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>',
  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
@@ -120,6 +120,7 @@ const PODCASTS=[
  ['Ecoloteca','Naturaleza y planeta explicados','https://open.spotify.com/show/6VDthnjspL5NHsR8jsugVz','UCxS4lCXZTyj_L_5xjjIAMMA'],
  ['Horas de Calma','Música y sonidos para dormir y estudiar','https://open.spotify.com/show/37QKZyYFvLvuSzKgFvDQkt','UC-CnuxE6PbWIrti7qVZD59Q']
 ];
+const SPOTI=Object.fromEntries(PODCASTS.map(p=>[p[3],p[2]]));
 const REDES=[
  ['Instagram','https://www.instagram.com/hernan.cortina',I.ig],
  ['Facebook','https://www.facebook.com/hernan.cortina',I.fb],
@@ -133,13 +134,10 @@ document.getElementById('can').innerHTML=CANALES.map(([n,d,id,ig])=>{
  return '<div class="it"><a class="ico" href="'+u+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="avatares/'+id+'.jpg" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode(\''+ini(n)+'\'))"></a>'+
   '<a class="tx" href="'+u+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b><small>'+esc(d)+'</small></a>'+
   '<div class="acc"><a class="yt" href="'+u+'" target="_blank" rel="noopener" aria-label="'+esc(n)+' en YouTube" title="YouTube">'+I.yt+'</a>'+
+  (SPOTI[id]?'<a href="'+SPOTI[id]+'" target="_blank" rel="noopener" aria-label="'+esc(n)+' en Spotify" title="Escuchar en Spotify">'+I.sp+'</a>':'')+
   (ig?'<a href="https://www.instagram.com/'+esc(ig)+'/" target="_blank" rel="noopener" aria-label="'+esc(n)+' en Instagram" title="Instagram">'+I.ig+'</a>':'')+
   '<button type="button" data-share="'+u.split('?')[0]+'" data-t="'+esc(n)+'" aria-label="Compartir '+esc(n)+'" title="Compartir">'+I.sh+'</button></div></div>';
 }).join('');
-const AUR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';
-document.getElementById('pod').innerHTML=PODCASTS.map(([n,d,u,id])=>'<div class="it"><a class="ico sq" href="'+u+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="avatares/'+id+'.jpg" alt="" loading="lazy"></a>'+
- '<a class="tx" href="'+u+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b><small>'+esc(d)+'</small></a>'+
- '<div class="acc"><a class="sp" href="'+u+'" target="_blank" rel="noopener" aria-label="Escuchar '+esc(n)+' en Spotify" title="Escuchar en Spotify">'+AUR+'</a><button type="button" data-share="'+u+'" data-t="'+esc(n)+' (podcast)" aria-label="Compartir '+esc(n)+'" title="Compartir">'+I.sh+'</button></div></div>').join('');
 document.getElementById('web').innerHTML=WEBS.map(([n,d,u,ic])=>'<div class="it"><span class="ico sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg></span>'+
  '<a class="tx" href="'+u+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b><small>'+esc(d)+'</small></a>'+
  '<div class="acc"><a href="'+u+'" target="_blank" rel="noopener" aria-label="Abrir '+esc(n)+'" title="Abrir">'+I.go+'</a><button type="button" data-share="'+u+'" data-t="'+esc(n)+'" aria-label="Compartir '+esc(n)+'" title="Compartir">'+I.sh+'</button></div></div>').join('');

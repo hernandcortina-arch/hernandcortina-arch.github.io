@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hernán Cortina · Mis webs y canales</title>
-<meta name="description" content="Conocé los proyectos de Hernán Cortina: canales de YouTube como Érase una Voz, Ecoloteca y Bitácora Espacial, y las webs Ecoloteca, Dólar NET, tun-ia e ideIA.">
+<meta name="description" content="Conocé los proyectos de Hernán Cortina: podcasts en Spotify, canales de YouTube como Érase una Voz, Ecoloteca y Bitácora Espacial, y las webs Ecoloteca, Dólar NET, tun-ia e ideIA.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Hernán Cortina · Mis webs y canales">
 <meta property="og:description" content="Canales de YouTube, webs e Instagram en un solo lugar.">
@@ -50,6 +50,7 @@ h2{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercas
 .acc a:hover,.acc button:hover{background:#24272c;color:var(--ink)}
 .acc svg{width:19px;height:19px}
 .acc .yt svg{color:#ff3b30}
+.acc .sp svg{color:#1ed760}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .redes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
 .redes a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;font-size:14px}
@@ -72,6 +73,7 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:30px 16px 36p
 
 <main class="w">
  <section><h2>Mis canales</h2><div class="lista" id="can"></div></section>
+ <section><h2>Mis podcasts</h2><div class="lista" id="pod"></div></section>
  <section><h2>Mis webs</h2><div class="lista" id="web"></div></section>
  <section><h2>Seguime</h2><nav class="redes" id="red"></nav></section>
 </main>
@@ -110,6 +112,12 @@ const WEBS=[
  ['tun-ia','Texto a voz y música con IA, gratis','https://tun-ia.com/','<path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4"/>'],
  ['ideIA','Ideas y textos con IA en segundos','https://ideia.ar/','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>']
 ];
+// [nombre, descripción, link de Spotify, id del canal de YouTube para la foto]
+const PODCASTS=[
+ ['Érase una Voz · Leyendas','Leyendas y misterios para escuchar','https://open.spotify.com/show/1e65pmDjDClaGE3rN6Rche','UCRmF5UerXcm9hMp9d2bnN4Q'],
+ ['Bitácora Espacial','Historias reales del espacio','https://open.spotify.com/show/516Q2DzXsSNCL1ROogjE5x','UC5no7f_3zT2ivtkSSlUg80g'],
+ ['Horas de Calma','Música y sonidos para dormir y estudiar','https://open.spotify.com/show/37QKZyYFvLvuSzKgFvDQkt','UC-CnuxE6PbWIrti7qVZD59Q']
+];
 const REDES=[
  ['Instagram','https://www.instagram.com/hernan.cortina',I.ig],
  ['Facebook','https://www.facebook.com/hernan.cortina',I.fb],
@@ -126,6 +134,10 @@ document.getElementById('can').innerHTML=CANALES.map(([n,d,id,ig])=>{
   (ig?'<a href="https://www.instagram.com/'+esc(ig)+'/" target="_blank" rel="noopener" aria-label="'+esc(n)+' en Instagram" title="Instagram">'+I.ig+'</a>':'')+
   '<button type="button" data-share="'+u.split('?')[0]+'" data-t="'+esc(n)+'" aria-label="Compartir '+esc(n)+'" title="Compartir">'+I.sh+'</button></div></div>';
 }).join('');
+const AUR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';
+document.getElementById('pod').innerHTML=PODCASTS.map(([n,d,u,id])=>'<div class="it"><a class="ico sq" href="'+u+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="avatares/'+id+'.jpg" alt="" loading="lazy"></a>'+
+ '<a class="tx" href="'+u+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b><small>'+esc(d)+'</small></a>'+
+ '<div class="acc"><a class="sp" href="'+u+'" target="_blank" rel="noopener" aria-label="Escuchar '+esc(n)+' en Spotify" title="Escuchar en Spotify">'+AUR+'</a><button type="button" data-share="'+u+'" data-t="'+esc(n)+' (podcast)" aria-label="Compartir '+esc(n)+'" title="Compartir">'+I.sh+'</button></div></div>').join('');
 document.getElementById('web').innerHTML=WEBS.map(([n,d,u,ic])=>'<div class="it"><span class="ico sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg></span>'+
  '<a class="tx" href="'+u+'" target="_blank" rel="noopener"><b>'+esc(n)+'</b><small>'+esc(d)+'</small></a>'+
  '<div class="acc"><a href="'+u+'" target="_blank" rel="noopener" aria-label="Abrir '+esc(n)+'" title="Abrir">'+I.go+'</a><button type="button" data-share="'+u+'" data-t="'+esc(n)+'" aria-label="Compartir '+esc(n)+'" title="Compartir">'+I.sh+'</button></div></div>').join('');
